@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:omnix/Screens/SignUpScreen.dart';
+import 'package:omnix/Screens/widgets/LoginPage.dart';
 
 void main() {
   runApp(const MainApp());
@@ -12,7 +12,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SignUpScreen(),
+      home: LoginPage(),
     );
   }
 }

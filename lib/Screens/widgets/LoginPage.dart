@@ -1,43 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:omnix/Screens/LandingPage.dart';
 
-class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
   @override
-  State<SignUpScreen> createState() => _SignUpScreenState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
-  bool _rememberMe = false;
+class _LoginPageState extends State<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    // Determine if we should split the screen (desktop/tablet) or use stack/column (mobile)
-    // For this implementation based on the user's request "png at left, login at right",
-    // I will enforce the split view which is typical for desktop/web.
-    // However, on very small screens, a Row might overflow. I'll use a flexible layout.
-    
     return Scaffold(
       backgroundColor: Colors.white,
       body: Row(
         children: [
           // Left Side - Image Background
-          Expanded(
-            flex: 6,
-            child: Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/loginscreen/loginscreen.png'), 
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Container(
-               
-                
-              ),
-            ),
-          ),
+          const LeftPartLanding(),
 
           // Right Side - Login Form
           Expanded(
@@ -49,13 +30,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Assuming omnix_logo.png includes the bars and text based on filename
                     Image.asset(
                       'assets/omnix_logo.png',
-                      height: 40, 
-                      // If the logo is purely the icon, we might need to add text manually.
-                      // The mock shows "OMNI-X". I'll assume the asset is complete or standard.
-                      // If it looks small I can adjust.
+                      height: 65, 
+
                       errorBuilder: (context, error, stackTrace) {
                         return const Row(
                           children: [
@@ -155,8 +133,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 32),
-
+                          const SizedBox(height: 16),
                           SizedBox(
                             width: double.infinity,
                             height: 50,
