@@ -25,14 +25,16 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
+    return Expanded(
+      flex: 4,
+      child: Material(
+        color: Colors.white,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+          padding: const EdgeInsets.all(48),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Image.asset('assets/omnix_logo.png', height: 65),
               const SizedBox(height: 20),
               const Text(
                 'Create Account',
@@ -45,11 +47,7 @@ class _SignUpPageState extends State<SignUpPage> {
               const SizedBox(height: 8),
               const Text(
                 'Join OMNI-X and start managing your data sets efficiently.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey,
-                  height: 1.5,
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey, height: 1.5),
               ),
               const SizedBox(height: 32),
               _buildLabel('Full Name'),
@@ -98,7 +96,9 @@ class _SignUpPageState extends State<SignUpPage> {
                       _agreedToTerms
                           ? Icons.radio_button_checked
                           : Icons.radio_button_unchecked,
-                      color: _agreedToTerms ? const Color(0xFFB71C1C) : Colors.grey[400],
+                      color: _agreedToTerms
+                          ? const Color(0xFFB71C1C)
+                          : Colors.grey[400],
                       size: 24,
                     ),
                   ),
@@ -106,10 +106,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   Expanded(
                     child: RichText(
                       text: TextSpan(
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                         children: [
                           const TextSpan(text: 'I agree to the '),
                           TextSpan(
@@ -160,6 +157,29 @@ class _SignUpPageState extends State<SignUpPage> {
                 ),
               ),
               const SizedBox(height: 20),
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "Already have an account?",
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        // Navigate to Sign Up
+                      },
+                      child: const Text(
+                        'Sign In',
+                        style: TextStyle(
+                          color: Color(0xFFA01C1C),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
